@@ -1,7 +1,9 @@
-import "./App.css";
+import SearchResults from "./components/SearchResults";
 
 function App() {
-  return <div className="App">{/* Start coding here */}</div>;
+  return( 
+    <SearchResults />
+  );
 }
 
 export default App;
