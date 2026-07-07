@@ -1,8 +1,18 @@
 function ResultCards(props) {
-    const { title, eid, url, description, photos, tags } = props;
+    const { title, eid, url, description, photos, tags, onTagClick } = props;
   
   const shortDescription =
       description.length > 100 ? `${description.slice(0, 100)}...` : description;
+  
+  const handleCopyLink = (e) => {
+    e.preventDefault();
+    navigator.clipboard.writeText(url);
+  };
+  
+  const handleTagClick = (e, tag) => {
+    e.preventDefault();
+    onTagClick(tag);
+  };
   
     return (
       <div className="relative flex flex-row gap-6 border-b border-gray-100 pb-10 last:border-b-0 md:flex-row md:gap-8">
@@ -39,7 +49,11 @@ function ResultCards(props) {
             {tags.map((tag, index) => (
               <span key={tag} className="flex items-center gap-x-2">
                 {index === tags.length - 1 && tags.length > 1 && <span>และ</span>}
-                <a href="#" className="underline hover:text-sky-500">
+                <a 
+                  href="#" 
+                  onClick={(e) => handleTagClick(e, tag)}
+                  className="underline hover:text-sky-500 cursor-pointer"
+                >
                   {tag}
                 </a>
               </span>
@@ -60,11 +74,9 @@ function ResultCards(props) {
         </div>
   
         {/* Link Button */}
-        <a
-          href={url}
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Open link"
+        <button
+          onClick={handleCopyLink}
+          aria-label="Copy link"
           className="absolute bottom-10 right-0 flex h-12 w-12 items-center justify-center rounded-full border-2 border-sky-400 bg-white text-sky-500 shadow-md transition hover:bg-sky-50"
         >
           <svg
@@ -80,7 +92,7 @@ function ResultCards(props) {
             <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
             <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
           </svg>
-        </a>
+        </button>
       </div>
     );
   }

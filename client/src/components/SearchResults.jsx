@@ -18,6 +18,18 @@ function SearchResults() {
     getResults(search);
   }, [search]);
 
+  const handleTagClick = (tag) => {
+    // Split current search into keywords
+    const keywords = search.trim().split(/\s+/).filter(Boolean);
+    
+    // Check if tag already exists in search
+    if (!keywords.includes(tag)) {
+      // Add tag to search with space if search is not empty
+      const newSearch = search.trim() ? `${search.trim()} ${tag}` : tag;
+      setSearch(newSearch);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-white font-sans">
       <div className="mx-auto max-w-5xl px-6 py-10">
@@ -49,6 +61,7 @@ function SearchResults() {
               description={result.description}
               photos={result.photos}
               tags={result.tags}
+              onTagClick={handleTagClick}
             />
           ))}
         </div>
